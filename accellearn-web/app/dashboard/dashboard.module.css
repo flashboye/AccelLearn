@@ -1,0 +1,255 @@
+/* app/dashboard/dashboard.module.css */
+.layout {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+
+.sidebar {
+  width: 260px;
+  background: var(--card-bg);
+  border-right: 1px solid var(--divider);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.sidebarLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.sidebarLink:hover {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .sidebarLink:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sidebarLinkActive {
+  background: rgba(79, 70, 229, 0.08) !important;
+  color: var(--brand-primary) !important;
+  font-weight: 600;
+}
+
+.content {
+  flex: 1;
+  padding: 32px;
+  max-width: 900px;
+}
+
+/* Dashboard home */
+.welcome {
+  margin-bottom: 32px;
+}
+
+.welcomeName {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.welcomeSubtext {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.statCard {
+  background: var(--card-bg);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  text-align: center;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.premiumBanner {
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  border-radius: var(--radius-xl);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  color: #fff;
+}
+
+.premiumBannerText h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.premiumBannerText p {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.premiumActiveBanner {
+  background: linear-gradient(135deg, #065f46, #047857);
+}
+
+.quickLinks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.quickLink {
+  background: var(--card-bg);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.quickLink:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--brand-primary);
+}
+
+.quickLinkIcon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.quickLinkLabel {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Purchases page */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-hint);
+  font-weight: 600;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--divider);
+  color: var(--text-secondary);
+}
+
+.table tr:hover td {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="dark"] .table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Profile page */
+.profileGrid {
+  display: grid;
+  gap: 20px;
+}
+
+.profileField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profileLabel {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-hint);
+  font-weight: 600;
+}
+
+.profileValue {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--text-hint);
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 12px 16px;
+    gap: 4px;
+    border-right: none;
+    border-bottom: 1px solid var(--divider);
+  }
+  .sidebarLink {
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .content {
+    padding: 20px 16px;
+  }
+  .statsRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .quickLinks {
+    grid-template-columns: 1fr;
+  }
+  .premiumBanner {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
